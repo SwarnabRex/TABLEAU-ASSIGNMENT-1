@@ -1,0 +1,133 @@
+# Tableau Assignment — Sample Superstore Dataset
+
+## Dataset Used
+**Sample - Superstore** (Inbuilt dataset in Tableau)
+
+---
+
+## Q1. What is Tableau, and why is it preferred over spreadsheets?
+
+Tableau is a data visualization and business intelligence tool that connects to data sources and lets users build interactive charts, dashboards, and reports through drag-and-drop, without writing code.
+
+**Why Tableau is preferred over traditional spreadsheet tools:**
+- Handles much larger datasets efficiently
+- Updates visuals instantly as data changes
+- Supports interactive filtering and drill-down
+- Produces intuitive visual insights instead of rows of raw numbers
+
+**Industries where Tableau is commonly used:**
+1. Retail — analyzing sales, inventory, and customer trends
+2. Healthcare — tracking patient outcomes and hospital resource utilization
+
+**Use case example:** A retail chain uses Tableau dashboards to monitor daily sales by store location, letting managers spot underperforming stores in real time and adjust staffing or promotions accordingly.
+
+---
+
+## Q2. Field Types, Dimensions, and Measures
+
+**a) Main field types available:**
+- Time-based: Order Date, Ship Date
+- Geographical: State, City, Region, Country
+- Categorical/Text: Category, Sub-Category, Segment
+- Numerical: Sales, Profit, Quantity, Discount
+
+**b) Dimensions and Measures:**
+Dimensions: Category, Sub-Category, Region, Customer Name
+Measures: Sales, Profit, Quantity, Discount
+
+---
+
+## Q3. Bar Chart — Total Sales by Category
+
+**Steps:**
+- Columns: Category
+- Rows: SUM(Sales)
+- Aggregation applied: SUM (Tableau's default aggregation for numerical measures)
+
+Dragging Category to Columns and Sales to Rows automatically creates a vertical bar chart, with each bar representing total sales for a category.
+
+**Result:** Technology has the highest total sales, followed by Furniture, then Office Supplies.
+
+---
+
+## Q4. Comparing Sales and Profit
+
+**Insight gained:** Comparing Sales and Profit reveals whether high sales actually translate into high profitability. Sometimes a category with high sales has low or negative profit due to heavy discounting.
+
+**Chart for Profit by Sub-Category:**
+- Drag Sub-Category to Rows
+- Drag Profit to Columns
+- Right-click the axis → Sort descending to rank sub-categories by profit
+- Optionally drag Profit to Color to highlight losses in red
+
+---
+
+## Q5. Line Chart — Sales Trend over Order Date
+
+**Steps:**
+- Drag Order Date to Columns (Tableau adds it as YEAR by default)
+- Click the "+" on the Order Date pill (or right-click → drill down) to expand to Quarter/Month
+- Drag Sales to Rows — Tableau auto-generates a line chart
+
+**Date level chosen:** Month (or Quarter) — gives a good balance of detail and trend visibility; Year is too coarse for trend analysis.
+
+**Why line charts suit time-based analysis:** They clearly show direction, seasonality, and fluctuations over continuous time periods, which bar charts don't convey as well.
+
+---
+
+## Q6. Basic Filter — Region = "West", Category = "Technology"
+
+**Steps:**
+1. Drag Region to the Filters shelf → check only "West" → OK
+2. Drag Category to the Filters shelf → check only "Technology" → OK
+3. The view updates to show only matching rows
+
+**Shelf used:** Filters shelf (for both fields)
+
+Note: The filter narrows down which rows are included — it does not change the date view/level of any existing date field in the chart.
+
+---
+
+## Q7. Geographical Analysis & Map — Sales by State
+
+**Business importance:** Geographical analysis helps businesses identify regional performance differences — where demand is high, where to allocate inventory, and where marketing needs improvement.
+
+**Steps to create the map:**
+1. Double-click State in Dimensions — Tableau auto-generates a map (it detects geographic roles automatically)
+2. Drag Sales onto Color on the Marks card to shade states by sales volume
+
+---
+
+## Q8. Worksheet vs. Dashboard
+
+A **Worksheet** is a single chart or view built from one set of fields.
+
+A **Dashboard** combines multiple worksheets into one interactive screen with filters, actions, and layout controls.
+
+**Why dashboards are more useful for decision-makers:** They present a complete, at-a-glance picture across multiple metrics instead of one isolated chart, enabling faster and more informed decisions.
+
+---
+
+## Q9. Tableau Prep
+
+Tableau Prep is a data-cleaning and shaping tool used before analysis to combine, clean, and reshape raw data. It's important in real-world data projects because raw data is often messy, inconsistent, and unfit for direct analysis.
+
+**Steps to clean data (no tool access required):**
+1. Remove null values — Use a Clean step; filter out or exclude rows where key fields are null.
+2. Remove duplicate records — Use the "Remove Duplicate Rows" option in a Clean step, grouping by unique identifiers.
+3. Change incorrect data types — Click the data type icon on each field (abc, #, calendar) and change it (e.g., text to date, string to number) as needed.
+
+---
+
+## Q10. Retail Manager Dashboard
+
+**a) Charts to use:**
+- Bar chart — Profit by Category
+- Map or bar chart — Sales/Profit by Region
+- Line chart — Sales over time
+
+**b) Key insight management could derive:**
+Technology may generate the highest profit while Furniture has lower margins despite similar sales volume; certain regions may show consistently poor performance.
+
+**c) How this helps business decision-making:**
+This helps management focus marketing budget and inventory on high-margin categories, address underperforming regions with targeted strategies, and forecast future sales based on trend patterns — leading to more data-driven resource allocation.
